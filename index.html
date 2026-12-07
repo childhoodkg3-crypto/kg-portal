@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>بوابة قسم رياض الأطفال</title>
+<meta name="description" content="البوابة الإلكترونية لقسم رياض الأطفال: البيانات العامة والمؤشرات، مهام القسم، الفريق، المبادرات، والشكاوى والمقترحات.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F2B33D'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Tahoma' font-weight='700' fill='%233a2a05'%3E%D8%B1%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+  <div class="brand"><i>ر</i><span>قسم رياض الأطفال</span></div>
+  <div class="links">
+    <a href="#stats">البيانات العامة</a><a href="#tasks">مهام القسم</a><a href="#team">الفريق التنفيذي</a>
+    <a href="#support">مشرفات الدعم</a><a href="#work" class="staff-link" hidden>الأعمال المسندة</a><a href="#docs" class="staff-link" hidden>المستندات</a>
+    <a href="#initiatives">المبادرات</a><a href="#complaints">الشكاوى</a><a href="#perms" id="permsLink" hidden>الموظفات</a>
+  </div>
+  <button class="btn" id="editToggle" type="button" hidden>وضع التعديل</button><button class="btn primary" id="authBtn" type="button">دخول الموظفات</button>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow">البوابة الإلكترونية</div>
+      <h1>بوابة قسم رياض الأطفال</h1>
+      <p>مرجع موحّد لبيانات مرحلة رياض الأطفال ومؤشراتها، ومهام القسم وفريق العمل، ومساحة لإسناد الأعمال ومتابعتها وحفظ المستندات.</p>
+      <div class="date"><span id="hijri"></span><span aria-hidden="true">•</span><span id="greg"></span></div>
+    </div>
+    <div class="blocks" aria-hidden="true"><div class="blk">أ</div><div class="blk">ب</div><div class="blk">ت</div><div class="blk">ث</div><div class="blk">ج</div></div>
+  </header>
+
+  <div class="rolebar" id="rolebar" hidden></div>
+  <div id="notices"></div>
+
+  <section id="stats">
+    <div class="sec-head"><h2><span class="tag" style="background:var(--b3)">١</span>البيانات العامة</h2>
+      <button class="btn primary edit-only" type="button" data-act="edit-stats">تعديل البيانات</button></div>
+    <div class="stats">
+      <div class="card big k1"><div class="l">إجمالي عدد الروضات</div><div class="v num" data-s="kindergartens">—</div></div>
+      <div class="card big k2"><div class="l">عدد الأطفال</div><div class="v num" data-s="children">—</div></div>
+      <div class="card big k3"><div class="l">الشواغر</div><div class="v num" data-s="vacancies">—</div></div>
+      <div class="card tile"><div class="l">عدد المشرفات</div><div class="v num" data-s="supervisors">—</div></div>
+      <div class="card tile"><div class="l">عدد المديرات</div><div class="v num" data-s="principals">—</div></div>
+      <div class="card tile"><div class="l">متوسط الأطفال لكل روضة</div><div class="v num" id="avg">—</div></div>
+      <div class="card gauges">
+        <div class="gauge"><svg viewBox="0 0 120 120" id="g1"></svg><div class="l">مؤشر الالتحاق</div><div class="h">نسبة الأطفال الملتحقين من الفئة العمرية المستهدفة</div></div>
+        <div class="gauge"><svg viewBox="0 0 120 120" id="g2"></svg><div class="l">مؤشر القيد</div><div class="h">نسبة المقيدين في مرحلة رياض الأطفال</div></div>
+      </div>
+      <div class="card sectors"><h3>عدد الروضات في كل قطاع</h3><div id="sectorBars"></div></div>
+      <div class="card sectable" id="secTableCard" hidden><h3>إحصائية بعدد الروضات</h3><div class="scroll"><table class="kgt" id="secTable"></table></div><p class="tnote" id="secNote"></p></div>
+      <div class="updated" id="updated"></div>
+    </div>
+  </section>
+
+  <section id="tasks">
+    <div class="sec-head"><h2><span class="tag" style="background:var(--b2)">٢</span>مهام القسم</h2>
+      <div class="p-gap"><span class="sub" id="taskCount"></span><button class="btn primary edit-only" type="button" data-act="add-task">إضافة مهمة</button></div></div>
+    <ol class="tasks" id="taskList"></ol>
+  </section>
+
+  <section id="team">
+    <div class="sec-head"><h2><span class="tag" style="background:var(--b4)">٣</span>الفريق التنفيذي بالقسم</h2>
+      <div class="p-gap"><span class="sub" id="execCount"></span><button class="btn primary edit-only" type="button" data-act="add-exec">إضافة عضوة</button></div></div>
+    <div class="team" id="execList"></div>
+  </section>
+
+  <section id="support">
+    <div class="sec-head"><h2><span class="tag" style="background:var(--b1);color:#3a2a05">٤</span>مشرفات دعم مرحلة رياض الأطفال</h2>
+      <div class="p-gap"><span class="sub" id="supCount"></span><button class="btn primary edit-only" type="button" data-act="add-sup">إضافة مشرفة</button></div></div>
+    <div class="filters" id="supFilters"></div>
+    <div class="support" id="supList"></div>
+  </section>
+
+
+
+  <section id="initiatives">
+    <div class="sec-head"><h2><span class="tag" style="background:var(--b4)">٥</span>المبادرات</h2>
+      <button class="btn primary edit-only" type="button" data-act="add-init">إضافة مبادرة</button></div>
+    <div class="inits" id="initList"></div>
+  </section>
+
+  <section id="complaints">
+    <div class="sec-head"><h2><span class="tag" style="background:var(--b1);color:#3a2a05">٦</span>الشكاوى والمقترحات</h2>
+      <span class="sub">تصل الرسائل إلى مسؤولة القسم فقط، ولا يلزم تسجيل الدخول</span></div>
+    <div class="cgrid">
+      <div class="card">
+        <form id="cForm" novalidate>
+          <div class="two">
+            <div class="field"><label for="cName">الاسم (اختياري)</label><input id="cName" maxlength="80"></div>
+            <div class="field"><label for="cSchool">الروضة / الجهة</label><input id="cSchool" maxlength="100"></div>
+          </div>
+          <div class="field"><label for="cType">نوع الرسالة</label>
+            <select id="cType"><option>شكوى</option><option>مقترح</option><option>استفسار</option><option>شكر</option></select></div>
+          <div class="field"><label for="cText">التفاصيل</label><textarea id="cText" maxlength="2000" placeholder="اكتبي التفاصيل هنا"></textarea></div>
+          <div class="p-gap"><button class="btn primary" type="submit" id="cSend">إرسال</button><span id="cMsg" role="status"></span></div>
+        </form>
+      </div>
+      <div class="card" id="inboxCard" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap">
+          <h3 style="font-size:1.15rem">صندوق الوارد</h3><span id="inboxCount" style="color:var(--muted);font-size:.9rem"></span></div>
+        <div class="inbox" id="inbox"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" hidden>
+    <div class="sec-head"><h2><span class="tag" style="background:var(--b3)">٧</span>الأعمال المسندة</h2>
+      <button class="btn primary" type="button" data-act="add-work" id="addWorkBtn" hidden>إسناد عمل جديد</button></div>
+    <div class="toolrow" id="workFilters"></div>
+    <div class="work" id="workList"></div>
+  </section>
+
+  <section id="docs" hidden>
+    <div class="sec-head"><h2><span class="tag" style="background:var(--b2)">٨</span>المستندات</h2>
+      <button class="btn primary" type="button" data-act="add-doc" id="addDocBtn" hidden>رفع مستند</button></div>
+    <div class="toolrow"><div class="grow"><input type="search" id="docSearch" placeholder="ابحثي باسم المستند أو صاحبته" aria-label="بحث في المستندات"></div></div>
+    <div class="filters" id="docFilters"></div>
+    <div class="doclist" id="docList"></div>
+  </section>
+
+  <section id="perms" hidden>
+    <div class="sec-head"><h2>الموظفات والصلاحيات</h2><span class="sub">يظهر هذا القسم لمسؤولة القسم فقط</span></div>
+    <p class="notice" style="margin-bottom:14px">كل من تسجّل في البوابة يظهر هنا بانتظار موافقتك. «موظفة» ترى الأعمال المسندة لها وترفع المستندات. «مسؤولة» تعدّل كل شيء.</p>
+    <div class="perms" id="permList"></div>
+  </section>
+
+  <footer>بوابة قسم رياض الأطفال الإلكترونية</footer>
+</main>
+
+<div id="modal"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
